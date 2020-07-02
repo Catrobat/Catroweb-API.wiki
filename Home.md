@@ -14,3 +14,9 @@ java -jar ../openapi-generator-cli.jar generate \
     -p variableNamingConvention=snake_case \
     -p phpLegacySupport=false && vendor/bin/php-cs-fixer fix --allow-risky=yes --verbose --format=txt
 ```
+
+
+Or with docker (on windows use powershell):
+```shell
+docker run --rm -v "${PWD}:/local" openapitools/openapi-generator-cli:v5.0.0-beta generate -i local/catroweb.yaml -g php-symfony -p sortParamsByRequiredFlag=true -p skipFormModel=true -p variableNamingConvention=snake_case -p phpLegacySupport=false -o /local
+```
