@@ -15,8 +15,13 @@ java -jar ../openapi-generator-cli.jar generate \
     -p phpLegacySupport=false && vendor/bin/php-cs-fixer fix --allow-risky=yes --verbose --format=txt
 ```
 
-
 Or with docker (on windows use powershell):
 ```shell
 docker run --rm -v "${PWD}:/local" openapitools/openapi-generator-cli:v5.0.0-beta generate -i local/catroweb.yaml -g php-symfony -p sortParamsByRequiredFlag=true -p skipFormModel=true -p variableNamingConvention=snake_case -p phpLegacySupport=false -o /local
+```
+
+
+Additionally, you can run the code style fixer
+```
+docker run --rm -it -w=/app -v ${PWD}:/app oskarstark/php-cs-fixer-ga:latest --allow-risky=yes --verbose --format=txt
 ```
