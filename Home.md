@@ -2,11 +2,11 @@
 
 Yes, the creators of this repository are aware that name selection is not their strong suit!
 
-`catroweb.yaml` contains the Open API documentation for our api. If you need to change anything do it there. Currently we are working on securing a license for Swagger Hub so we can do a push feature to this very repository.
+The `catroweb.yaml` file contains the Open API documentation for our API. If you need to change anything about our API, be it new routes, or updating old ones, do it there. We are currently working on securing a Swagger Hub license to do a push feature to this repository.
 
 ## Snippets for code generation:
 
-1) delete all old auto generated files to prevent unused files from existing
+1) Delete all old auto-generated files to prevent unused files from existing
 
 ```
 run --rm -v "${PWD}:/local" openapitools/openapi-generator-cli:v5.0.0-beta generate -i local/catroweb.yaml -g php-symfony -p sortParamsByRequiredFlag=true -p skipFormModel=true -p variableNamingConvention=snake_case -p phpLegacySupport=false -o /local
@@ -33,16 +33,16 @@ docker run --rm -v "${PWD}:/local" openapitools/openapi-generator-cli:v5.0.0-bet
 docker run --rm -it -w=/app -v ${PWD}:/app oskarstark/php-cs-fixer-ga:latest --allow-risky=yes --verbose --format=txt
 ```
 
-4) create new branch, commit, push and create Pull Request
+4) Create a new branch, commit, push and create the Pull Request
 
 ## Or let the machines work for you:
 
-We have a workflow to automatically do all this for you.
+We have a workflow to do all this for you automatically.
 
-1) On Github go to **Actions** tab
+1) On Github, go to the **Actions** tab
 2) Click on "**Code Generation Pull Request**" workflow
 3) Click on "**Run workflow**"
 4) Choose branch (develop)
-5) Run workflow and enjoy the auto generated code/PR
+5) Run the workflow and enjoy the auto-generated code/PR
 
 
